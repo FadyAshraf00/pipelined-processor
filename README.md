@@ -19,7 +19,7 @@ testbench and regression suite. Computer Architecture (CMPS 301) project, Phase 
 
 | Path | Contents |
 |---|---|
-| `rtl_backup_original/` | The processor. Top level is `processor.vhd`; stages are in `stages/`, pipeline registers in `pipeline registers/` |
+| `rtl/` | The processor. Top level is `processor.vhd`; stages are in `stages/`, pipeline registers in `pipeline registers/` |
 | `sim/` | `compile.do`, `run.do` and the processor testbench `tb_processor.vhd` |
 | `tb/` | Unit testbenches |
 | `tests/` | Assembly test programs |
