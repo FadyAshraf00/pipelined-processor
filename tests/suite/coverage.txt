@@ -1,0 +1,197 @@
+Instructions executed:
+  ADD       8696
+  AND       3443
+  CALL      2174
+  CMP      11851
+  HLT        500
+  IADD     18215
+  IN         649
+  INC       8919
+  INT       2400
+  JC       13865
+  JMP      19839
+  JN        2477
+  JZ       18428
+  LDD      13149
+  LDM      12061
+  MOV       4579
+  NOP      32164
+  NOT        888
+  OUT       1761
+  POP       7052
+  PUSH      7052
+  RET       2174
+  RTI       2400
+  SETC       578
+  SHL      17252
+  SHR       3891
+  STD      10451
+  SUB       4030
+  SWAP      1339
+
+Register dependencies (producer -> consumer slot), by distance:
+  producer  slot                 1       2       3       4      5+
+  ADD       Rsrc1              317     395     625     333    3521
+  ADD       Rsrc2              269     588     182     192     352
+  ADD       Rsrc1(swap2)        10       6      13      28      47
+  ADD       store data        1018      76      15     194     223
+  ADD       address base       151     104      25      76     308
+  AND       Rsrc1              132      59      62      49     377
+  AND       Rsrc2               20      16      15      10     104
+  AND       Rsrc1(swap2)         3       2       3      13      24
+  AND       store data         208      14      10      16      64
+  IADD      Rsrc1              187    3996    1892     524   11319
+  IADD      Rsrc2               58    2135     262     300     439
+  IADD      Rsrc1(swap2)        11      21      14      10      52
+  IADD      store data        1440      55      41      19     165
+  IADD      address base       481     597     431     185    1366
+  IN        Rsrc1               48      41      51      30     223
+  IN        Rsrc2               16      15       7      10      51
+  IN        Rsrc1(swap2)         5       0       8       3      12
+  IN        store data           7       5      15       3      21
+  IN        address base        18      19      26      11       0
+  INC       Rsrc1              183    1010     416     515    7314
+  INC       Rsrc2              105     136     268      90     702
+  INC       Rsrc1(swap2)         1       4       3       3      19
+  INC       store data        1288      55      34      38      90
+  INC       address base       680     133      62     863    3356
+  LDD       Rsrc1             4805    1721     324     337    2465
+  LDD       Rsrc2             1878     687     331      99    1924
+  LDD       Rsrc1(swap2)        12      75      21      17      50
+  LDD       store data         532      30     230      84     452
+  LDD       address base        46      38      44      55      48
+  LDM       Rsrc1             1671     772     384     548    6417
+  LDM       Rsrc2             3607     195     378      97    4119
+  LDM       Rsrc1(swap2)         9      24      20      13     101
+  LDM       store data         781     179      20      32     413
+  LDM       address base        37     111     139      96    3480
+  MOV       Rsrc1              419     218     181     394    2817
+  MOV       Rsrc2               79      85      24      19    4165
+  MOV       Rsrc1(swap2)        42       2       3       6      46
+  MOV       store data         122      11       8      86     238
+  MOV       address base        21      18      15      53     346
+  NOT       Rsrc1               43      81      53      85     344
+  NOT       Rsrc2               14      13      27      34      88
+  NOT       Rsrc1(swap2)        11       4       0       4      14
+  NOT       store data         105       4       5       5      46
+  POP       Rsrc1              151     613     451     258    3474
+  POP       Rsrc2              239      72      43      44     588
+  POP       Rsrc1(swap2)        10      16      11       5     232
+  POP       store data         185      23      20      17     167
+  POP       address base        18      80      54     111     147
+  SHL       Rsrc1              159      57     631     351   19087
+  SHL       Rsrc2               32      97      19      17     972
+  SHL       Rsrc1(swap2)         1       3       2       7      27
+  SHL       store data         119       8       5      19      37
+  SHR       Rsrc1               88      67     487    1418    2966
+  SHR       Rsrc2               43      13      23      26     201
+  SHR       Rsrc1(swap2)         9       2       4       2      15
+  SHR       store data          86       4      12       4      42
+  SUB       Rsrc1               77     199      74      78    1110
+  SUB       Rsrc2               15     140      54      18     324
+  SUB       Rsrc1(swap2)         2       8       4       5      45
+  SUB       store data         244      33       3       7      51
+  SUB       address base       477      91       0       0       0
+  SWAP      Rsrc1              131      92     131     100    1069
+  SWAP      Rsrc2               33      37      30      37     150
+  SWAP      Rsrc1(swap2)         4       8      10       7     111
+  SWAP      store data         293     272       8      15      69
+  SWAP      address base        18      22      18      27       0
+
+Load-use (LDD/POP result used 1 or 2 instructions later):
+  LDD  -> ADD   Rsrc1          dist 1: 628
+  LDD  -> ADD   Rsrc1          dist 2: 551
+  LDD  -> ADD   Rsrc2          dist 1: 941
+  LDD  -> ADD   Rsrc2          dist 2: 414
+  LDD  -> AND   Rsrc1          dist 1: 132
+  LDD  -> AND   Rsrc1          dist 2: 70
+  LDD  -> AND   Rsrc2          dist 1: 71
+  LDD  -> AND   Rsrc2          dist 2: 11
+  LDD  -> CMP   Rsrc1          dist 1: 382
+  LDD  -> CMP   Rsrc1          dist 2: 563
+  LDD  -> CMP   Rsrc2          dist 1: 383
+  LDD  -> CMP   Rsrc2          dist 2: 66
+  LDD  -> IADD  Rsrc1          dist 1: 1745
+  LDD  -> IADD  Rsrc1          dist 2: 25
+  LDD  -> INC   Rsrc1          dist 1: 1311
+  LDD  -> INC   Rsrc1          dist 2: 65
+  LDD  -> LDD   address base   dist 1: 36
+  LDD  -> LDD   address base   dist 2: 28
+  LDD  -> MOV   Rsrc1          dist 1: 26
+  LDD  -> MOV   Rsrc1          dist 2: 21
+  LDD  -> NOT   Rsrc1          dist 1: 27
+  LDD  -> NOT   Rsrc1          dist 2: 12
+  LDD  -> OUT   Rsrc1          dist 1: 37
+  LDD  -> OUT   Rsrc1          dist 2: 13
+  LDD  -> PUSH  Rsrc1          dist 1: 13
+  LDD  -> PUSH  Rsrc1          dist 2: 75
+  LDD  -> SHL   Rsrc1          dist 1: 9
+  LDD  -> SHL   Rsrc1          dist 2: 7
+  LDD  -> SHR   Rsrc1          dist 1: 2
+  LDD  -> SHR   Rsrc1          dist 2: 6
+  LDD  -> STD   address base   dist 1: 10
+  LDD  -> STD   address base   dist 2: 10
+  LDD  -> STD   store data     dist 1: 532
+  LDD  -> STD   store data     dist 2: 30
+  LDD  -> SUB   Rsrc1          dist 1: 413
+  LDD  -> SUB   Rsrc1          dist 2: 297
+  LDD  -> SUB   Rsrc2          dist 1: 483
+  LDD  -> SUB   Rsrc2          dist 2: 196
+  LDD  -> SWAP  Rsrc1          dist 1: 80
+  LDD  -> SWAP  Rsrc1          dist 2: 16
+  LDD  -> SWAP  Rsrc1(swap2)   dist 1: 12
+  LDD  -> SWAP  Rsrc1(swap2)   dist 2: 75
+  POP  -> ADD   Rsrc1          dist 1: 23
+  POP  -> ADD   Rsrc1          dist 2: 22
+  POP  -> ADD   Rsrc2          dist 1: 220
+  POP  -> ADD   Rsrc2          dist 2: 28
+  POP  -> AND   Rsrc1          dist 1: 6
+  POP  -> AND   Rsrc1          dist 2: 10
+  POP  -> AND   Rsrc2          dist 1: 5
+  POP  -> AND   Rsrc2          dist 2: 8
+  POP  -> CMP   Rsrc1          dist 1: 3
+  POP  -> CMP   Rsrc1          dist 2: 5
+  POP  -> CMP   Rsrc2          dist 1: 4
+  POP  -> CMP   Rsrc2          dist 2: 27
+  POP  -> IADD  Rsrc1          dist 1: 5
+  POP  -> IADD  Rsrc1          dist 2: 45
+  POP  -> INC   Rsrc1          dist 1: 10
+  POP  -> INC   Rsrc1          dist 2: 52
+  POP  -> LDD   address base   dist 1: 11
+  POP  -> LDD   address base   dist 2: 74
+  POP  -> MOV   Rsrc1          dist 1: 2
+  POP  -> MOV   Rsrc1          dist 2: 138
+  POP  -> NOT   Rsrc1          dist 1: 11
+  POP  -> NOT   Rsrc1          dist 2: 18
+  POP  -> OUT   Rsrc1          dist 1: 25
+  POP  -> OUT   Rsrc1          dist 2: 12
+  POP  -> PUSH  Rsrc1          dist 1: 40
+  POP  -> PUSH  Rsrc1          dist 2: 247
+  POP  -> SHL   Rsrc1          dist 1: 6
+  POP  -> SHL   Rsrc1          dist 2: 41
+  POP  -> SHR   Rsrc1          dist 1: 5
+  POP  -> SHR   Rsrc1          dist 2: 11
+  POP  -> STD   address base   dist 1: 7
+  POP  -> STD   address base   dist 2: 6
+  POP  -> STD   store data     dist 1: 185
+  POP  -> STD   store data     dist 2: 23
+  POP  -> SUB   Rsrc1          dist 1: 10
+  POP  -> SUB   Rsrc1          dist 2: 9
+  POP  -> SUB   Rsrc2          dist 1: 10
+  POP  -> SUB   Rsrc2          dist 2: 9
+  POP  -> SWAP  Rsrc1          dist 1: 5
+  POP  -> SWAP  Rsrc1          dist 2: 3
+  POP  -> SWAP  Rsrc1(swap2)   dist 1: 10
+  POP  -> SWAP  Rsrc1(swap2)   dist 2: 16
+
+Flag producer -> conditional branch distance:
+  JZ: d1=14863  d2=1667  d3=953  d4=862  d5+=74
+  JN: d1=1718  d2=304  d3=236  d4=145  d5+=70
+  JC: d1=11763  d2=528  d3=712  d4=785  d5+=71
+
+Branch outcomes:
+  JZ: taken 2991, not taken 15437
+  JN: taken 916, not taken 1561
+  JC: taken 6558, not taken 7307
+
+Distinct producer->consumer instruction pairs at distance 1: 201

@@ -1,0 +1,22 @@
+# Only the files listed here are tracked.
+/*
+!/.gitignore
+!/README.md
+!/Assembler.py
+!/Arch project.drawio.svg
+!/rtl_backup_original/
+!/sim/
+!/tb/
+!/tests/
+
+# Generated files
+/sim/*
+!/sim/compile.do
+!/sim/run.do
+!/sim/tb_processor.vhd
+/tests/suite/work_sim/
+/tests/suite/full_run.log
+__pycache__/
+*.bak
+*.wlf
+work/
