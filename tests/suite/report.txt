@@ -1,2 +1,0 @@
-500 programs, 1950 runs, 1950 passed, 0 failed
-

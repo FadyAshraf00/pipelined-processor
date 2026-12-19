@@ -14,8 +14,7 @@
 !/sim/compile.do
 !/sim/run.do
 !/sim/tb_processor.vhd
-/tests/suite/work_sim/
-/tests/suite/full_run.log
+/tests/suite/
 __pycache__/
 *.bak
 *.wlf

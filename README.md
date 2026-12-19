@@ -1,7 +1,7 @@
 # 6-Stage Pipelined Processor
 
 A 32-bit RISC-like pipelined processor written in VHDL, with its own assembler,
-testbench and regression suite. Computer Architecture (CMPS 301) project, Phase 2.
+testbench and test programs. Computer Architecture (CMPS 301) project, Phase 2.
 
 ![Processor design](Arch%20project.drawio.svg)
 
@@ -23,7 +23,6 @@ testbench and regression suite. Computer Architecture (CMPS 301) project, Phase 
 | `sim/` | `compile.do`, `run.do` and the processor testbench `tb_processor.vhd` |
 | `tb/` | Unit testbenches |
 | `tests/` | Assembly test programs |
-| `tests/suite/` | Regression suite of 500 programs ([details](tests/suite/README.md)) |
 | `Assembler.py` | Assembler: `.asm` → `.mem` |
 | `Arch project.drawio.svg` | Design schematic (editable in draw.io) |
 
@@ -104,16 +103,3 @@ Encoding (one 32-bit word per instruction):
 
 Memory map of the vectors: `M[0]` reset, `M[1]` hardware interrupt, `M[2]`
 `INT 0`, `M[3]` `INT 1`. The stack starts at `FFF`.
-
-## Regression suite
-
-`tests/suite` compares the processor, run in ModelSim, against a Python golden
-model, in both prediction builds and with and without a hardware interrupt. The
-last recorded run ([report](tests/suite/report.txt)) passed 1950 of 1950 runs.
-
-```
-cd tests/suite
-python run_suite.py
-```
-
-Use `--vsim DIR` to point it at your ModelSim binaries.
